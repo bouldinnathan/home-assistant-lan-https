@@ -3,7 +3,7 @@ FROM caddy:2.11.9-alpine
 USER root
 RUN apk add --no-cache python3 openssl ca-certificates
 
-ARG BUILD_VERSION=0.1.0
+ARG BUILD_VERSION=0.1.1
 ARG BUILD_ARCH
 LABEL io.hass.version="${BUILD_VERSION}" \
       io.hass.type="app" \

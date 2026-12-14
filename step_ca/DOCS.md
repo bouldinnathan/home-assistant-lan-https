@@ -4,7 +4,7 @@ This experimental app requires Home Assistant OS. It provides certificate issuan
 
 ## Prepare the CA offline
 
-On a separate Linux/macOS machine with Python 3 and OpenSSL 1.1.1 or later, copy the source, disconnect networking, and use an encrypted storage location. Substitute your actual offline storage path for `/path/to/offline`:
+Download and extract the [repository source](https://github.com/bouldinnathan/home-assistant-lan-https/archive/refs/heads/main.zip) to get `tools/initialize_ca.py`. On a separate Linux or macOS machine with Python 3 and OpenSSL 1.1.1 or later, disconnect networking and run the commands below from the source directory. Replace `/path/to/offline` with your encrypted storage location.
 
 ```sh
 umask 077
@@ -69,4 +69,4 @@ A fresh import alone is not a database restore: it does not recover ACME account
 
 ## Validation status
 
-Local tests verify actual certificate/key generation and import handling. Container builds, live ACME issuance and renewal, both target architectures, and Home Assistant backup restoration still require deployment testing. The app remains experimental until those checks pass.
+Local tests verify certificate and key generation and import handling. The image builds on `amd64` and `aarch64`. A local `amd64` startup test verifies first import, the HTTPS health check, and the ACME directory. Live ACME issuance and renewal and Home Assistant backup restoration still require deployment testing.

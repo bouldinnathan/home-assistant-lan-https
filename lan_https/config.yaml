@@ -1,13 +1,12 @@
 name: "LAN HTTPS"
-version: "0.1.0"
+version: "0.1.1"
 slug: "lan_https"
 description: "Trusted LAN HTTPS using certificates renewed by the existing DuckDNS app"
 arch:
   - amd64
   - aarch64
 startup: application
-boot: auto
-init: false
+boot: manual
 stage: experimental
 ports:
   8080/tcp: 80
@@ -26,7 +25,7 @@ options:
   keyfile: "privkey.pem"
   routes: []
 schema:
-  domain: str
+  domain: str?
   certfile: str
   keyfile: str
   routes:

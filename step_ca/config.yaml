@@ -1,13 +1,12 @@
 name: "LAN Certificate Authority"
-version: "0.1.0"
+version: "0.1.1"
 slug: "step_ca"
 description: "Private ACME certificates for your LAN using Smallstep step-ca"
 arch:
   - amd64
   - aarch64
 startup: services
-boot: auto
-init: false
+boot: manual
 stage: experimental
 ports:
   9000/tcp: 9000
