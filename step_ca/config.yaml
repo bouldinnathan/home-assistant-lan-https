@@ -1,0 +1,23 @@
+name: "LAN Certificate Authority"
+version: "0.1.0"
+slug: "step_ca"
+description: "Private ACME certificates for your LAN using Smallstep step-ca"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+stage: experimental
+ports:
+  9000/tcp: 9000
+ports_description:
+  9000/tcp: "HTTPS certificate authority and ACME API"
+watchdog: "tcp://[HOST]:[PORT:9000]"
+map:
+  - type: app_config
+    read_only: true
+backup: cold
+options: {}
+schema: {}
+

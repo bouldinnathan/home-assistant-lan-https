@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+# Keep generated CA material outside this source tree.
+lan-ca/
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+root-password
+

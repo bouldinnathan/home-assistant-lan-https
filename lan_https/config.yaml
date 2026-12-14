@@ -1,0 +1,35 @@
+name: "LAN HTTPS"
+version: "0.1.0"
+slug: "lan_https"
+description: "Trusted LAN HTTPS using certificates renewed by the existing DuckDNS app"
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+stage: experimental
+ports:
+  8080/tcp: 80
+  8443/tcp: 443
+ports_description:
+  8080/tcp: "Redirect HTTP to HTTPS"
+  8443/tcp: "HTTPS for configured LAN services"
+watchdog: "tcp://[HOST]:[PORT:8443]"
+map:
+  - type: ssl
+    read_only: true
+tmpfs: true
+options:
+  domain: ""
+  certfile: "fullchain.pem"
+  keyfile: "privkey.pem"
+  routes: []
+schema:
+  domain: str
+  certfile: str
+  keyfile: str
+  routes:
+    - name: str
+      upstream: str
+
